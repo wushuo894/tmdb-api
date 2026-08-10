@@ -61,16 +61,24 @@ TmdbConfig config = new TmdbConfig("your-api-key");
 
 // 或自定义配置
 TmdbConfig config = new TmdbConfig(
-    "your-api-key",                    // API Key
-    "https://api.themoviedb.org",      // API 地址
-    "zh-CN"                            // 语言代码
+        "your-api-key",                    // API Key
+        "https://api.themoviedb.org",      // API 地址
+        "zh-CN"                            // 语言代码
 );
 
 // 可选配置
-config.setTmdbAnime(true);            // 是否过滤动漫
-config.setProxy(true);                 // 是否使用代理
-config.setProxyHost("127.0.0.1");     // 代理地址
-config.setProxyPort(7890);             // 代理端口
+config.
+
+setTmdbAnime(true);            // 是否过滤动漫
+config.
+
+setProxy(true);                 // 是否使用代理
+config.
+
+setProxyHost("127.0.0.1");     // 代理地址
+config.
+
+setProxyPort(7890);             // 代理端口
 ```
 
 ### 3. 创建工具实例
@@ -86,12 +94,20 @@ TmdbUtil tmdbUtil = new TmdbUtil(config);
 ```java
 // 搜索电影
 Optional<Tmdb> movie = tmdbUtil.getTmdbMovie("肖申克的救赎");
-if (movie.isPresent()) {
-    Tmdb tmdb = movie.get();
-    System.out.println("名称: " + tmdb.getName());
-    System.out.println("概述: " + tmdb.getOverview());
-    System.out.println("评分: " + tmdb.getVoteAverage());
-}
+if(movie.
+
+isPresent()){
+Tmdb tmdb = movie.get();
+    System.out.
+
+println("名称: "+tmdb.getName());
+        System.out.
+
+println("概述: "+tmdb.getOverview());
+        System.out.
+
+println("评分: "+tmdb.getVoteAverage());
+        }
 
 // 搜索多个结果
 List<Tmdb> movies = tmdbUtil.search("肖申克", TmdbTypeEnum.MOVIE);
@@ -102,10 +118,14 @@ List<Tmdb> movies = tmdbUtil.search("肖申克", TmdbTypeEnum.MOVIE);
 ```java
 // 搜索电视剧
 Optional<Tmdb> tv = tmdbUtil.getTmdbTv("权力的游戏");
-if (tv.isPresent()) {
-    Tmdb tmdb = tv.get();
-    System.out.println("名称: " + tmdb.getName());
-}
+if(tv.
+
+isPresent()){
+Tmdb tmdb = tv.get();
+    System.out.
+
+println("名称: "+tmdb.getName());
+        }
 
 // 搜索多个结果
 List<Tmdb> tvShows = tmdbUtil.search("权力的游戏", TmdbTypeEnum.TV);
@@ -115,69 +135,107 @@ List<Tmdb> tvShows = tmdbUtil.search("权力的游戏", TmdbTypeEnum.TV);
 
 ```java
 Optional<Tmdb> tmdb = tmdbUtil.getTmdbMovie("肖申克的救赎");
-if (tmdb.isPresent()) {
-    // 刷新并获取完整信息（包括翻译、演职人员、视频等）
-    Optional<Tmdb> fullInfo = tmdbUtil.getTmdb(tmdb.get(), TmdbTypeEnum.MOVIE);
-    if (fullInfo.isPresent()) {
-        Tmdb info = fullInfo.get();
-        System.out.println("宣传语: " + info.getTagline());
-        System.out.println("视频数量: " + info.getVideos().size());
-    }
-}
+if(tmdb.
+
+isPresent()){
+// 刷新并获取完整信息（包括翻译、演职人员、视频等）
+Optional<Tmdb> fullInfo = tmdbUtil.getTmdb(tmdb.get(), TmdbTypeEnum.MOVIE);
+    if(fullInfo.
+
+isPresent()){
+Tmdb info = fullInfo.get();
+        System.out.
+
+println("宣传语: "+info.getTagline());
+        System.out.
+
+println("视频数量: "+info.getVideos().
+
+size());
+        }
+        }
 ```
 
 ### 获取剧集信息
 
 ```java
 Optional<Tmdb> tv = tmdbUtil.getTmdbTv("权力的游戏");
-if (tv.isPresent()) {
-    // 获取第一季信息
-    Optional<TmdbSeason> season = tmdbUtil.getTmdbSeason(tv.get(), 1);
-    if (season.isPresent()) {
-        TmdbSeason s = season.get();
-        System.out.println("季名称: " + s.getName());
-        System.out.println("集数: " + s.getEpisodes().size());
-    }
-    
-    // 获取第一季所有集的标题
-    Map<Integer, String> episodeTitles = tmdbUtil.getEpisodeTitleMap(tv.get(), 1);
-    episodeTitles.forEach((episodeNum, title) -> {
-        System.out.println("第" + episodeNum + "集: " + title);
+if(tv.
+
+isPresent()){
+// 获取第一季信息
+Optional<TmdbSeason> season = tmdbUtil.getTmdbSeason(tv.get(), 1);
+    if(season.
+
+isPresent()){
+TmdbSeason s = season.get();
+        System.out.
+
+println("季名称: "+s.getName());
+        System.out.
+
+println("集数: "+s.getEpisodes().
+
+size());
+        }
+
+// 获取第一季所有集的标题
+Map<Integer, String> episodeTitles = tmdbUtil.getEpisodeTitleMap(tv.get(), 1);
+    episodeTitles.
+
+forEach((episodeNum, title) ->{
+        System.out.
+
+println("第"+episodeNum +"集: "+title);
     });
-}
+            }
 ```
 
 ### 获取演职人员
 
 ```java
 Optional<Tmdb> movie = tmdbUtil.getTmdbMovie("肖申克的救赎");
-if (movie.isPresent()) {
-    List<TmdbCredits> credits = tmdbUtil.getCredits(movie.get(), TmdbTypeEnum.MOVIE);
-    credits.forEach(credit -> {
-        System.out.println("演员: " + credit.getName() + " - " + credit.getCharacter());
-    });
-}
+if(movie.
+
+isPresent()){
+List<TmdbCredits> credits = tmdbUtil.getCredits(movie.get(), TmdbTypeEnum.MOVIE);
+    credits.
+
+forEach(credit ->{
+        System.out.
+
+println("演员: "+credit.getName() +" - "+credit.
+
+getCharacter());
+        });
+        }
 ```
 
 ### 获取图片资源
 
 ```java
 Optional<Tmdb> movie = tmdbUtil.getTmdbMovie("肖申克的救赎");
-if (movie.isPresent()) {
-    TmdbImages images = tmdbUtil.getTmdbImages(movie.get(), TmdbTypeEnum.MOVIE);
-    
-    // 获取海报（已按语言和评分排序）
-    List<TmdbImage> posters = images.getPosters();
-    if (!posters.isEmpty()) {
-        String posterPath = posters.get(0).getFilePath();
-        System.out.println("海报: " + posterPath);
+if(movie.
+
+isPresent()){
+TmdbImages images = tmdbUtil.getTmdbImages(movie.get(), TmdbTypeEnum.MOVIE);
+
+// 获取海报（已按语言和评分排序）
+List<TmdbImage> posters = images.getPosters();
+    if(!posters.
+
+isEmpty()){
+String posterPath = posters.get(0).getFilePath();
+        System.out.
+
+println("海报: "+posterPath);
     }
-    
-    // 获取背景图
-    List<TmdbImage> backdrops = images.getBackdrops();
-    
-    // 获取 Logo
-    List<TmdbImage> logos = images.getLogos();
+
+// 获取背景图
+List<TmdbImage> backdrops = images.getBackdrops();
+
+// 获取 Logo
+List<TmdbImage> logos = images.getLogos();
 }
 ```
 
@@ -185,58 +243,82 @@ if (movie.isPresent()) {
 
 ```java
 Optional<Tmdb> movie = tmdbUtil.getTmdbMovie("肖申克的救赎");
-if (movie.isPresent()) {
-    List<TmdbVideo> videos = tmdbUtil.getVideos(movie.get(), TmdbTypeEnum.MOVIE);
-    videos.forEach(video -> {
-        System.out.println("视频类型: " + video.getType());
-        System.out.println("视频 Key: " + video.getKey());
-    });
-}
+if(movie.
+
+isPresent()){
+List<TmdbVideo> videos = tmdbUtil.getVideos(movie.get(), TmdbTypeEnum.MOVIE);
+    videos.
+
+forEach(video ->{
+        System.out.
+
+println("视频类型: "+video.getType());
+        System.out.
+
+println("视频 Key: "+video.getKey());
+        });
+        }
 ```
 
 ### 获取替代标题
 
 ```java
 Optional<Tmdb> movie = tmdbUtil.getTmdbMovie("肖申克的救赎");
-if (movie.isPresent()) {
-    List<TmdbTitle> titles = tmdbUtil.getTitles(movie.get(), TmdbTypeEnum.MOVIE);
-    titles.forEach(title -> {
-        System.out.println("标题: " + title.getTitle() + " (" + title.getIso31661() + ")");
-    });
-}
+if(movie.
+
+isPresent()){
+List<TmdbTitle> titles = tmdbUtil.getTitles(movie.get(), TmdbTypeEnum.MOVIE);
+    titles.
+
+forEach(title ->{
+        System.out.
+
+println("标题: "+title.getTitle() +" ("+title.
+
+getIso31661() +")");
+        });
+        }
 ```
 
 ### 获取剧集组
 
 ```java
 Optional<Tmdb> tv = tmdbUtil.getTmdbTv("权力的游戏");
-if (tv.isPresent()) {
-    List<TmdbGroup> groups = tmdbUtil.getTmdbGroup(tv.get());
-    groups.forEach(group -> {
-        System.out.println("组名称: " + group.getName());
-        System.out.println("组类型: " + group.getTypeName());
-    });
-}
+if(tv.
+
+isPresent()){
+List<TmdbGroup> groups = tmdbUtil.getTmdbGroup(tv.get());
+    groups.
+
+forEach(group ->{
+        System.out.
+
+println("组名称: "+group.getName());
+        System.out.
+
+println("组类型: "+group.getTypeName());
+        });
+        }
 ```
 
 ## API 说明
 
 ### TmdbUtil 主要方法
 
-| 方法 | 说明 | 返回类型 |
-|------|------|----------|
-| `getTmdbMovie(String titleName)` | 根据标题获取电影信息 | `Optional<Tmdb>` |
-| `getTmdbTv(String titleName)` | 根据标题获取电视剧信息 | `Optional<Tmdb>` |
-| `getTmdb(String titleName, TmdbTypeEnum)` | 根据标题和类型获取信息 | `Optional<Tmdb>` |
-| `search(String titleName, TmdbTypeEnum)` | 搜索电影或电视剧 | `List<Tmdb>` |
-| `getTmdb(Tmdb, TmdbTypeEnum)` | 刷新并获取完整信息 | `Optional<Tmdb>` |
-| `getTmdbSeason(Tmdb, Integer)` | 获取指定季的信息 | `Optional<TmdbSeason>` |
-| `getEpisodeTitleMap(Tmdb, Integer)` | 获取指定季的所有集标题 | `Map<Integer, String>` |
-| `getCredits(Tmdb, TmdbTypeEnum)` | 获取演职人员信息 | `List<TmdbCredits>` |
-| `getTmdbImages(Tmdb, TmdbTypeEnum)` | 获取图片资源 | `TmdbImages` |
-| `getVideos(Tmdb, TmdbTypeEnum)` | 获取视频资源 | `List<TmdbVideo>` |
-| `getTitles(Tmdb, TmdbTypeEnum)` | 获取替代标题 | `List<TmdbTitle>` |
-| `getTmdbGroup(Tmdb)` | 获取剧集组 | `List<TmdbGroup>` |
+| 方法                                      | 说明                   | 返回类型               |
+|-------------------------------------------|------------------------|------------------------|
+| `getTmdbMovie(String titleName)`          | 根据标题获取电影信息   | `Optional<Tmdb>`       |
+| `getTmdbTv(String titleName)`             | 根据标题获取电视剧信息 | `Optional<Tmdb>`       |
+| `getTmdb(String titleName, TmdbTypeEnum)` | 根据标题和类型获取信息 | `Optional<Tmdb>`       |
+| `search(String titleName, TmdbTypeEnum)`  | 搜索电影或电视剧       | `List<Tmdb>`           |
+| `getTmdb(Tmdb, TmdbTypeEnum)`             | 刷新并获取完整信息     | `Optional<Tmdb>`       |
+| `getTmdbSeason(Tmdb, Integer)`            | 获取指定季的信息       | `Optional<TmdbSeason>` |
+| `getEpisodeTitleMap(Tmdb, Integer)`       | 获取指定季的所有集标题 | `Map<Integer, String>` |
+| `getCredits(Tmdb, TmdbTypeEnum)`          | 获取演职人员信息       | `List<TmdbCredits>`    |
+| `getTmdbImages(Tmdb, TmdbTypeEnum)`       | 获取图片资源           | `TmdbImages`           |
+| `getVideos(Tmdb, TmdbTypeEnum)`           | 获取视频资源           | `List<TmdbVideo>`      |
+| `getTitles(Tmdb, TmdbTypeEnum)`           | 获取替代标题           | `List<TmdbTitle>`      |
+| `getTmdbGroup(Tmdb)`                      | 获取剧集组             | `List<TmdbGroup>`      |
 
 ### TmdbTypeEnum 枚举
 
@@ -247,17 +329,17 @@ if (tv.isPresent()) {
 
 ### TmdbConfig 配置项
 
-| 配置项 | 类型 | 说明 | 默认值 |
-|--------|------|------|--------|
-| `tmdbApi` | String | TMDB API 地址 | `https://api.themoviedb.org` |
-| `tmdbApiKey` | String | TMDB API Key（必需） | - |
-| `tmdbLanguage` | String | 语言代码 | `zh-CN` |
-| `tmdbAnime` | Boolean | 是否过滤动漫 | `false` |
-| `proxy` | Boolean | 是否使用代理 | `false` |
-| `proxyHost` | String | 代理地址 | - |
-| `proxyPort` | Integer | 代理端口 | - |
-| `proxyUsername` | String | 代理用户名 | - |
-| `proxyPassword` | String | 代理密码 | - |
+| 配置项          | 类型    | 说明                 | 默认值                       |
+|-----------------|---------|----------------------|------------------------------|
+| `tmdbApi`       | String  | TMDB API 地址        | `https://api.themoviedb.org` |
+| `tmdbApiKey`    | String  | TMDB API Key（必需） | -                            |
+| `tmdbLanguage`  | String  | 语言代码             | `zh-CN`                      |
+| `tmdbAnime`     | Boolean | 是否过滤动漫         | `false`                      |
+| `proxy`         | Boolean | 是否使用代理         | `false`                      |
+| `proxyHost`     | String  | 代理地址             | -                            |
+| `proxyPort`     | Integer | 代理端口             | -                            |
+| `proxyUsername` | String  | 代理用户名           | -                            |
+| `proxyPassword` | String  | 代理密码             | -                            |
 
 ## 注意事项
 

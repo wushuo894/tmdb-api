@@ -402,8 +402,8 @@ public class TmdbUtil {
      * @param season 季
      * @return
      */
-    public Map<Integer, String> getEpisodeTitleMap(Tmdb tmdb, Integer season) {
-        Map<Integer, String> map = new HashMap<>();
+    public Map<Integer, TmdbEpisode> getEpisodeTitleMap(Tmdb tmdb, Integer season) {
+        Map<Integer, TmdbEpisode> map = new HashMap<>();
 
         if (Objects.isNull(tmdb)) {
             return map;
@@ -417,9 +417,12 @@ public class TmdbUtil {
                     .getEpisodes();
             for (TmdbEpisode episode : episodes) {
                 Integer episodeNumber = episode.getEpisodeNumber();
+
                 String name = episode.getName();
                 name = NameUtil.getName(name);
-                map.put(episodeNumber, name);
+                episode.setName(name);
+
+                map.put(episodeNumber, episode);
             }
         } catch (Exception e) {
             log.error(e.getMessage(), e);
