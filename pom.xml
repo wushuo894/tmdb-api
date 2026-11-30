@@ -6,7 +6,7 @@
 
     <groupId>wushuo.tmdb.api</groupId>
     <artifactId>tmdb-api</artifactId>
-    <version>1.0.10</version>
+    <version>1.0.11</version>
 
     <url>https://github.com/wushuo894/tmdb-api</url>
 
@@ -15,7 +15,8 @@
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <github.global.server>github</github.global.server>
-        <hutool.version>5.8.47</hutool.version>
+        <hutool.version>5.8.48</hutool.version>
+        <logback.version>1.6.6</logback.version>
     </properties>
 
     <dependencies>
@@ -37,7 +38,7 @@
         <dependency>
             <groupId>ch.qos.logback</groupId>
             <artifactId>logback-classic</artifactId>
-            <version>1.6.5</version>
+            <version>${logback.version}</version>
         </dependency>
         <dependency>
             <groupId>org.projectlombok</groupId>
